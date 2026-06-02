@@ -311,7 +311,7 @@ p {
 }
 
 .band,
-.parent-note {
+.privacy-note {
   margin: 34px 0;
   padding: 26px;
   background: var(--surface-strong);
@@ -352,7 +352,7 @@ p {
   text-align: right;
 }
 
-.parent-note {
+.privacy-note {
   border-inline-start: 6px solid var(--coral);
 }
 
@@ -813,7 +813,7 @@ code {
 
   .content-block,
   .band,
-  .parent-note {
+  .privacy-note {
     padding: 18px;
   }
 
