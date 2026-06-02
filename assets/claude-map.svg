@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="title desc">
+  <title id="title">Prompt context answer map</title>
+  <desc id="desc">A simple map showing request, context, and answer blocks.</desc>
+  <rect width="640" height="440" fill="#f7f9fb"/>
+  <rect x="66" y="80" width="150" height="120" rx="12" fill="#ffffff" stroke="#d8e2e8" stroke-width="4"/>
+  <rect x="96" y="112" width="90" height="14" rx="7" fill="#2563eb"/>
+  <rect x="96" y="144" width="66" height="14" rx="7" fill="#2563eb" opacity=".5"/>
+  <rect x="245" y="50" width="150" height="120" rx="12" fill="#ffffff" stroke="#d8e2e8" stroke-width="4"/>
+  <rect x="275" y="82" width="90" height="14" rx="7" fill="#0f766e"/>
+  <rect x="275" y="114" width="66" height="14" rx="7" fill="#0f766e" opacity=".5"/>
+  <rect x="424" y="80" width="150" height="120" rx="12" fill="#ffffff" stroke="#d8e2e8" stroke-width="4"/>
+  <rect x="454" y="112" width="90" height="14" rx="7" fill="#d95f3d"/>
+  <rect x="454" y="144" width="66" height="14" rx="7" fill="#d95f3d" opacity=".5"/>
+  <path d="M216 140 H245" stroke="#17212b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M395 110 C412 110 412 140 424 140" fill="none" stroke="#17212b" stroke-width="5" stroke-linecap="round"/>
+  <rect x="146" y="250" width="348" height="118" rx="14" fill="#17212b"/>
+  <rect x="184" y="288" width="272" height="14" rx="7" fill="#78a7ff"/>
+  <rect x="184" y="322" width="212" height="14" rx="7" fill="#5ac8ba"/>
+</svg>

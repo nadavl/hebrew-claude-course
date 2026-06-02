@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="title desc">
+  <title id="title">Skill recipe cards</title>
+  <desc id="desc">Stacked instruction cards and a saved recipe folder.</desc>
+  <rect width="640" height="440" fill="#f7f9fb"/>
+  <rect x="106" y="92" width="216" height="260" rx="16" fill="#ffffff" stroke="#d8e2e8" stroke-width="4"/>
+  <rect x="140" y="128" width="126" height="16" rx="8" fill="#2563eb"/>
+  <rect x="140" y="174" width="148" height="12" rx="6" fill="#0f766e"/>
+  <rect x="140" y="208" width="112" height="12" rx="6" fill="#0f766e" opacity=".55"/>
+  <rect x="140" y="242" width="132" height="12" rx="6" fill="#0f766e" opacity=".55"/>
+  <rect x="140" y="286" width="80" height="34" rx="8" fill="#d95f3d"/>
+  <rect x="350" y="116" width="184" height="212" rx="16" fill="#eef4f7" stroke="#d8e2e8" stroke-width="4"/>
+  <path d="M350 150 H424 L444 116" fill="none" stroke="#d8e2e8" stroke-width="4"/>
+  <rect x="388" y="176" width="108" height="14" rx="7" fill="#d95f3d"/>
+  <rect x="388" y="216" width="88" height="14" rx="7" fill="#2563eb"/>
+  <rect x="388" y="256" width="114" height="14" rx="7" fill="#0f766e"/>
+  <path d="M322 224 H350" stroke="#17212b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M338 207 L358 224 L338 241" fill="none" stroke="#17212b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

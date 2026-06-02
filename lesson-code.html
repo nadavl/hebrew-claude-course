@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 2 - Claude Code</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lesson-code">
+  <a class="skip-link" href="#main">דלג לתוכן</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="קלוד בעברית לילדים">
+      <span class="brand-mark">AI</span>
+      <span>קלוד בעברית</span>
+    </a>
+    <nav class="top-nav" aria-label="ניווט ראשי">
+      <a href="lesson-claude.html">קלוד</a>
+      <a href="lesson-code.html" aria-current="page">קוד</a>
+      <a href="lesson-skills.html">סקילס</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>מצב כהה</button>
+  </header>
+
+  <main id="main" class="lesson-shell">
+    <aside class="lesson-sidebar" aria-label="ניווט שיעור">
+      <a href="index.html">חזרה לדף הראשי</a>
+      <a href="#idea">הרעיון</a>
+      <a href="#build">מה בונים</a>
+      <a href="#setup">הכנה</a>
+      <a href="#loop">הלולאה</a>
+      <a href="#limits">מגבלות</a>
+      <a href="#prompt">פרומפט</a>
+      <a href="#practice">תרגול</a>
+    </aside>
+
+    <article class="lesson-content">
+      <header class="lesson-hero">
+        <div>
+          <p class="eyebrow">שיעור 2 מתוך 3</p>
+          <h1>Claude Code בלי להיבהל מקוד</h1>
+          <p>
+            המטרה: להבין איך מבקשים אתר קטן, איך בודקים אותו, ואיך נותנים תיקונים ברורים.
+          </p>
+        </div>
+        <img src="assets/code-loop.svg" alt="איור של מסך, בדיקה ותיקון">
+      </header>
+
+      <section id="idea" class="content-block">
+        <h2>הרעיון</h2>
+        <p>
+          Claude Code הוא Claude שעובד בתוך תיקייה של קבצים. במקום לכתוב קוד בעצמך,
+          אתה מתאר את התוצאה: מה האתר צריך לעשות, למי הוא מיועד, ואיך הוא צריך להיראות.
+        </p>
+        <div class="callout">
+          <strong>חשוב:</strong>
+          <span>התקנות, חשבונות, GitHub ותשלומים עושים רק עם הורה.</span>
+        </div>
+      </section>
+
+      <section id="build" class="content-block">
+        <h2>מה אפשר לבנות בלי לדעת קוד</h2>
+        <div class="three-grid">
+          <article>
+            <h3>אתר קטן</h3>
+            <p>דף על תחביב, פרויקט בית ספר, מדריך למשחק, או אתר אישי פשוט.</p>
+          </article>
+          <article>
+            <h3>אימון אישי</h3>
+            <p>אתר או דף שמלמד מילים, שואל חידון, או מסכם חומר למבחן.</p>
+          </article>
+          <article>
+            <h3>לוח מידע</h3>
+            <p>טבלה, גרף, רשימת משימות, או דשבורד קטן שמציג מידע בצורה ברורה.</p>
+          </article>
+        </div>
+        <div class="deep-note">
+          <h3>הנקודה החשובה</h3>
+          <p>
+            Claude Code לא הופך אותך למפתח ביום אחד. הוא כן נותן דרך לבנות אבטיפוס:
+            משהו שאפשר לפתוח, לראות, ללחוץ עליו, ולהסביר למישהו טכני מה רצית.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>מילים שצריך להכיר</h2>
+        <div class="term-grid compact">
+          <article class="term-card">
+            <h3>GitHub</h3>
+            <p>מקום שבו קוד יכול לחיות אונליין. כמו תיקייה באינטרנט לקבצים של אתר.</p>
+          </article>
+          <article class="term-card">
+            <h3>VS Code</h3>
+            <p>תוכנה שבה מפתחים עובדים. במקרה שלנו Claude כותב שם, לא הילד.</p>
+          </article>
+          <article class="term-card">
+            <h3>Screenshot</h3>
+            <p>צילום מסך שמראה ל-Claude בדיוק מה לא נראה טוב.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="setup" class="content-block">
+        <h2>הכנה לפני שמבקשים לבנות</h2>
+        <div class="recipe-grid">
+          <article>
+            <span>1</span>
+            <h3>תיקייה</h3>
+            <p>יוצרים תיקייה לפרויקט. שם שמובן באנגלית עוזר, למשל hebrew-space-site.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>about-me.md</h3>
+            <p>קובץ קצר שמסביר מי אתה, איך אתה אוהב ללמוד, ואיזה סגנון כתיבה מתאים לך.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>דוגמאות</h3>
+            <p>שומרים תמונה, קישור, צבעים, או טקסט שמראים מה אתה אוהב.</p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>מטרת הצלחה</h3>
+            <p>כותבים איך נדע שזה טוב: עובד בטלפון, יש חידון, הטקסט ברור, הכפתורים נראים.</p>
+          </article>
+          <article>
+            <span>5</span>
+            <h3>בדיקה</h3>
+            <p>מחליטים מראש איך תבדוק: לפתוח בדפדפן, ללחוץ, לקרוא, לצלם מסך.</p>
+          </article>
+          <article>
+            <span>6</span>
+            <h3>הורה</h3>
+            <p>כל חיבור ל-GitHub, הרשאה או פרסום אונליין עובר דרך מבוגר.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="loop" class="content-block">
+        <h2>הלולאה הכי חשובה</h2>
+        <div class="flow">
+          <div>רעיון</div>
+          <div>בקשה ברורה</div>
+          <div>Claude בונה</div>
+          <div>בודקים בעיניים</div>
+          <div>רשימת תיקונים</div>
+        </div>
+        <p>
+          לא צריך להבין כל שורת קוד כדי ללמוד. כן צריך לפתוח את האתר, ללחוץ על כפתורים,
+          לקרוא את הטקסט, לבדוק בטלפון, ולכתוב מה שבור.
+        </p>
+      </section>
+
+      <section class="content-block">
+        <h2>איך מדברים עם Claude Code</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>בקשה טובה</h3>
+            <ul class="plain-list">
+              <li>בנה דף בעברית על מערכת השמש לילדים בני 12.</li>
+              <li>השתמש בשלושה חלקים: הסבר, עובדות מעניינות, חידון.</li>
+              <li>הטקסט צריך להיות קצר וברור.</li>
+              <li>האתר חייב לעבוד בטלפון ובמחשב.</li>
+              <li>בסוף תגיד לי איך לבדוק אותו.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3>בקשה חלשה</h3>
+            <ul class="plain-list">
+              <li>תעשה אתר יפה.</li>
+              <li>תוסיף דברים מגניבים.</li>
+              <li>תתקן את זה.</li>
+              <li>שיהיה מקצועי.</li>
+              <li>תעשה מה שנראה לך.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>שיטות תיקון שעובדות</h2>
+        <div class="week-grid">
+          <article>
+            <h3>צילום מסך</h3>
+            <p>אם משהו נראה רע, צילום מסך טוב יותר מהסבר ארוך. מסמנים איפה הבעיה.</p>
+          </article>
+          <article>
+            <h3>דבר אחד בכל פעם</h3>
+            <p>קודם מתקנים את הכותרת. אחר כך צבעים. אחר כך חידון. לא עשר משימות יחד.</p>
+          </article>
+          <article>
+            <h3>תוצאה, לא קוד</h3>
+            <p>כותבים "הכפתור צריך להיות ברור יותר", לא "שנה את ה-CSS ככה וככה".</p>
+          </article>
+          <article>
+            <h3>קובץ זיכרון</h3>
+            <p>אחרי פרויקט ראשון אפשר לבקש קובץ CLAUDE.md שמסכם סגנון, צבעים והחלטות.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="limits" class="content-block">
+        <h2>איפה Claude Code נופל</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>מה יכול להשתבש</h3>
+            <ul class="plain-list">
+              <li>הוא צורך הרבה שימוש מהחשבון.</li>
+              <li>הוא יכול ליצור קוד שאתה לא באמת מבין.</li>
+              <li>לפעמים הוא נכנס ללולאה ומתקן דבר אחד תוך שבירת דבר אחר.</li>
+              <li>העיצוב הראשון שלו יכול להיות גנרי.</li>
+              <li>הוא עלול לבקש הרשאות שצריך להבין לפני שמאשרים.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3>איך מתמודדים</h3>
+            <ul class="plain-list">
+              <li>בודקים את האתר בעיניים, לא רק סומכים על Claude.</li>
+              <li>שומרים משימות קטנות וברורות.</li>
+              <li>אם שגיאה חוזרת, מבקשים הסבר ושתי דרכי תיקון.</li>
+              <li>נותנים דוגמאות עיצוב: צבעים, מרווחים, תמונות, אתרים שאוהבים.</li>
+              <li>קוראים להורה לפני הרשאות, פרסום או חיבור לחשבונות.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="prompt" class="content-block">
+        <h2>פרומפט לאתר ראשון</h2>
+        <div class="prompt-box">
+          <pre id="prompt-code-1"><code>I want a simple Hebrew website about [topic].
+The audience is kids my age.
+Create 3 sections: what it is, why it matters, and a short quiz.
+Use clear Hebrew, big readable text, and make it work on phone and computer.
+After you build it, tell me how to open and test it.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-code-1">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>פרומפט עם הקשר מלא</h2>
+        <div class="prompt-box">
+          <pre id="prompt-code-4"><code>Read the files in this folder first.
+Use my about-me.md file to understand my level and writing style.
+Build a Hebrew learning website about [topic].
+Success criteria:
+1. A 12-year-old Hebrew speaker understands it.
+2. It has one visual element.
+3. It has a short quiz.
+4. It works on mobile.
+Ask me 3 questions before you start building.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-code-4">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>איך נותנים תיקונים</h2>
+        <p>אחרי שבודקים את האתר, לא כותבים "זה לא טוב". כותבים רשימה מדויקת.</p>
+        <div class="prompt-box">
+          <pre id="prompt-code-2"><code>Fix these issues:
+1. The title is too small on phone.
+2. The quiz button is hard to see.
+3. The second section has too much text.
+4. Add one example that a 12-year-old would understand.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-code-2">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>מתי עוצרים ומבקשים הסבר</h2>
+        <p>
+          אם אותה שגיאה חוזרת פעמיים, עוצרים את העבודה האוטומטית ומבקשים מ-Claude להסביר.
+        </p>
+        <div class="prompt-box">
+          <pre id="prompt-code-3"><code>Stop. Explain what is going wrong in simple words.
+Give me 2 different ways to fix it.
+Do not change files yet.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-code-3">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>מסלול 30 דקות מפורט</h2>
+        <div class="timeline">
+          <article>
+            <span>0-5</span>
+            <h3>פותחים ומכינים</h3>
+            <p>פותחים את Claude Code עם הורה, בוחרים תיקייה, ומוודאים שאין בה מידע פרטי.</p>
+          </article>
+          <article>
+            <span>5-10</span>
+            <h3>כותבים הקשר</h3>
+            <p>יוצרים about-me.md קצר עם רמת עברית/אנגלית, תחומי עניין ודוגמה לסגנון.</p>
+          </article>
+          <article>
+            <span>10-15</span>
+            <h3>מבקשים לבנות</h3>
+            <p>נותנים מטרה, קהל, חלקים באתר וקריטריונים להצלחה.</p>
+          </article>
+          <article>
+            <span>15-20</span>
+            <h3>בודקים</h3>
+            <p>פותחים בדפדפן, לוחצים, קוראים, ובודקים שהעברית לא נחתכת.</p>
+          </article>
+          <article>
+            <span>20-30</span>
+            <h3>משפרים</h3>
+            <p>נותנים רשימת תיקונים קצרה, מרעננים את הדף, וחוזרים על זה עד שהתוצאה ברורה.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="practice" class="content-block">
+        <h2>משימת 30 דקות</h2>
+        <div class="task-list">
+          <label><input type="checkbox" data-task="code-topic"> בחר נושא שאתה אוהב.</label>
+          <label><input type="checkbox" data-task="code-prompt"> השתמש בפרומפט הראשון.</label>
+          <label><input type="checkbox" data-task="code-test"> פתח את האתר ובדוק אותו במחשב ובטלפון.</label>
+          <label><input type="checkbox" data-task="code-fixes"> כתוב ל-Claude 3 תיקונים מדויקים.</label>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>כללי בטיחות</h2>
+        <ol class="clean-list">
+          <li>לא מכניסים סיסמאות, פרטים אישיים או מידע של בית הספר.</li>
+          <li>לא מפרסמים אתר בלי שהורה ראה אותו.</li>
+          <li>אם Claude מבקש הרשאה שלא מבינים, קוראים להורה.</li>
+        </ol>
+      </section>
+
+      <section class="finish-panel">
+        <label><input type="checkbox" data-progress="lesson-code"> סיימתי את שיעור 2</label>
+        <a class="primary-link" href="lesson-skills.html">לשיעור הבא</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>מקור מרכזי:</span>
+    <a href="https://ruben.substack.com/p/claude-code">Claude Code</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

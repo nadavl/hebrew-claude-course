@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 3 - Claude Skills</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lesson-skills">
+  <a class="skip-link" href="#main">דלג לתוכן</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="קלוד בעברית לילדים">
+      <span class="brand-mark">AI</span>
+      <span>קלוד בעברית</span>
+    </a>
+    <nav class="top-nav" aria-label="ניווט ראשי">
+      <a href="lesson-claude.html">קלוד</a>
+      <a href="lesson-code.html">קוד</a>
+      <a href="lesson-skills.html" aria-current="page">סקילס</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>מצב כהה</button>
+  </header>
+
+  <main id="main" class="lesson-shell">
+    <aside class="lesson-sidebar" aria-label="ניווט שיעור">
+      <a href="index.html">חזרה לדף הראשי</a>
+      <a href="#idea">הרעיון</a>
+      <a href="#compare">השוואה</a>
+      <a href="#structure">מבנה</a>
+      <a href="#make">בונים Skill</a>
+      <a href="#hacks">טריקים</a>
+      <a href="#limits">מגבלות</a>
+      <a href="#practice">תרגול</a>
+    </aside>
+
+    <article class="lesson-content">
+      <header class="lesson-hero">
+        <div>
+          <p class="eyebrow">שיעור 3 מתוך 3</p>
+          <h1>Skills בתור מתכון שמור</h1>
+          <p>
+            המטרה: להבין איך שומרים תהליך קבוע כדי שלא צריך להסביר את אותה משימה מחדש.
+          </p>
+        </div>
+        <img src="assets/skills-recipe.svg" alt="איור של כרטיסי הוראות שמורים">
+      </header>
+
+      <section id="idea" class="content-block">
+        <h2>הרעיון</h2>
+        <p>
+          Skill הוא כמו מתכון. במקום לכתוב בכל פעם את כל ההוראות, שומרים תהליך:
+          מתי להשתמש בו, מה השלבים, מה לא לעשות, ואיך לבדוק את התוצאה.
+        </p>
+        <p>
+          ההבדל החשוב: Prompt הוא בקשה אחת. Skill הוא תהליך שמור. כשהתיאור שלו מתאים למשימה,
+          Claude יכול להבין לבד שכדאי להשתמש בו.
+        </p>
+        <div class="callout">
+          <strong>דוגמה:</strong>
+          <span>Skill ללימוד מילים באנגלית יכול לבנות כרטיסיות, לשאול שאלות, ולתקן טעויות בעברית.</span>
+        </div>
+      </section>
+
+      <section id="compare" class="content-block">
+        <h2>Prompt, קובץ, Project, Skill</h2>
+        <div class="comparison-table" role="table" aria-label="השוואת דרכי הקשר">
+          <div role="row">
+            <div role="columnheader">דרך</div>
+            <div role="columnheader">מה זה</div>
+            <div role="columnheader">מתי מתאים</div>
+          </div>
+          <div role="row">
+            <div role="cell">Prompt</div>
+            <div role="cell">בקשה אחת בתוך הצ'אט.</div>
+            <div role="cell">משימה חד פעמית.</div>
+          </div>
+          <div role="row">
+            <div role="cell">קובץ context</div>
+            <div role="cell">מסמך עם מידע קבוע.</div>
+            <div role="cell">כשיש פרטים אישיים או דוגמאות.</div>
+          </div>
+          <div role="row">
+            <div role="cell">Project</div>
+            <div role="cell">מקום קבוע עם קבצים ושיחות.</div>
+            <div role="cell">נושא גדול או עבודה מתמשכת.</div>
+          </div>
+          <div role="row">
+            <div role="cell">Skill</div>
+            <div role="cell">תהליך שמור שמופעל כשצריך.</div>
+            <div role="cell">משימה שחוזרת הרבה פעמים.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="structure" class="content-block">
+        <h2>מה יש בתוך Skill</h2>
+        <div class="recipe-grid">
+          <article>
+            <span>1</span>
+            <h3>שם תיקייה</h3>
+            <p>שם באנגלית, באותיות קטנות, עם מקפים במקום רווחים. למשל english-vocab-coach.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>SKILL.md</h3>
+            <p>קובץ הוראות שמסביר מתי להשתמש ב-Skill ומה לעשות כשמפעילים אותו.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>תיאור הפעלה</h3>
+            <p>החלק הכי חשוב. אם התיאור עמום, Claude לא יבין מתי להפעיל את ה-Skill.</p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>גבולות שליליים</h3>
+            <p>מתי לא להשתמש בו. זה מונע מה-Skill להיכנס למשימות שלא קשורות.</p>
+          </article>
+          <article>
+            <span>5</span>
+            <h3>שלבי עבודה</h3>
+            <p>מה Claude עושה קודם, מה אחר כך, ומה חייב לבדוק לפני תשובה סופית.</p>
+          </article>
+          <article>
+            <span>6</span>
+            <h3>בדיקה</h3>
+            <p>מנסים את ה-Skill על משימה אמיתית לפני שסומכים עליו.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="make" class="content-block">
+        <h2>Skill ראשון: מאמן מילים באנגלית</h2>
+        <p>
+          זה לא חייב להיות עסקי. לילד, Skill טוב יכול לעזור בלמידה יומיומית.
+        </p>
+        <div class="prompt-box">
+          <pre id="prompt-skill-1"><code>Use the skill-creator to help me build a skill called english-vocab-coach.
+The skill should help a Hebrew-speaking 12-year-old learn English words.
+It should explain each word in simple Hebrew, ask 5 quiz questions, correct mistakes kindly, and finish with a short review.
+Do not use the skill for math, coding, or general homework.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-skill-1">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>דוגמה לתיאור Skill טוב</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>טוב</h3>
+            <p>
+              השתמש ב-Skill הזה כשמשתמש דובר עברית רוצה ללמוד מילים באנגלית,
+              לבנות כרטיסיות, לקבל חידון קצר, או לתקן טעויות בתרגול אוצר מילים.
+              אל תשתמש בו לשיעורי בית כלליים, מתמטיקה, כתיבת עבודות או קוד.
+            </p>
+          </article>
+          <article class="mini-card">
+            <h3>חלש</h3>
+            <p>
+              עוזר ללמוד אנגלית.
+            </p>
+            <p>
+              הבעיה: זה קצר מדי. Claude לא יודע אם זה מיועד למילים, דקדוק, כתיבה, תרגום,
+              מבחנים, או כל דבר באנגלית.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>מה Skill טוב חייב לכלול</h2>
+        <ol class="clean-list">
+          <li>שם קצר וברור באנגלית.</li>
+          <li>תיאור שמסביר מתי להשתמש בו.</li>
+          <li>גבולות: מתי לא להשתמש בו.</li>
+          <li>שלבים קבועים.</li>
+          <li>דוגמה אחת לתוצאה טובה.</li>
+          <li>בדיקה: לנסות אותו על משימה אמיתית ולראות אם הוא הופעל נכון.</li>
+        </ol>
+      </section>
+
+      <section class="content-block">
+        <h2>איך בודקים Skill שלא עובד</h2>
+        <p>
+          אם Skill לא מופעל, הרבה פעמים הבעיה היא בתיאור שלו. שואלים את Claude מתי הוא היה משתמש בו.
+        </p>
+        <div class="prompt-box">
+          <pre id="prompt-skill-2"><code>When would you use the english-vocab-coach skill?
+Quote the skill description and explain which words trigger it.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-skill-2">העתק</button>
+        </div>
+      </section>
+
+      <section id="hacks" class="content-block">
+        <h2>טריקים חשובים</h2>
+        <div class="week-grid">
+          <article>
+            <h3>שאל מתי הוא יופעל</h3>
+            <p>אם Skill לא עובד, בקש מ-Claude להסביר מתי הוא היה משתמש בו. זה חושף תיאור לא מדויק.</p>
+          </article>
+          <article>
+            <h3>גבולות שליליים</h3>
+            <p>כתוב במפורש "אל תשתמש בזה ל..." כדי למנוע הפעלה לא קשורה.</p>
+          </article>
+          <article>
+            <h3>Skill + קול אישי</h3>
+            <p>קובץ about-me.md מסביר מי אתה. ה-Skill מסביר את תהליך העבודה. יחד הם חזקים יותר.</p>
+          </article>
+          <article>
+            <h3>בנה משיחות ישנות</h3>
+            <p>אם כבר נתת ל-Claude הוראות טובות בעבר, אפשר להפוך את התהליך הזה ל-Skill.</p>
+          </article>
+          <article>
+            <h3>חוסך חזרות</h3>
+            <p>במקום להדביק פרומפט ארוך בכל פעם, ההוראות יושבות במקום קבוע.</p>
+          </article>
+          <article>
+            <h3>אל תמהר</h3>
+            <p>לפעמים עדיף להוסיף לבקשה עצמה: איכות לפני מהירות, אל תדלג על שלבים.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>משפט שעוזר לא לדלג על שלבים</h2>
+        <div class="prompt-box">
+          <pre id="prompt-skill-3"><code>Take your time. Quality over speed. Do not skip steps.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-skill-3">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>שתי דרכים ליצור Skill</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>דרך Claude</h3>
+            <ul class="plain-list">
+              <li>מבקשים מ-Claude לבנות Skill.</li>
+              <li>הוא שואל שאלות כדי להבין את התהליך.</li>
+              <li>הוא יוצר תיקייה וקובץ SKILL.md.</li>
+              <li>מריצים בדיקה ורואים אם התוצאה טובה.</li>
+              <li>מתקנים לפני שמתקינים.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3>דרך כלי חיצוני</h3>
+            <ul class="plain-list">
+              <li>מתארים את ה-Skill בכלי שבונה Skills.</li>
+              <li>זה יכול להיות מהיר יותר.</li>
+              <li>יש פחות שליטה על השאלות והתהליך.</li>
+              <li>עדיין חייבים לבדוק את התוצאה.</li>
+              <li>עם ילד, עושים רק בליווי הורה.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="limits" class="content-block">
+        <h2>איפה Skills נופלים</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>בעיות נפוצות</h3>
+            <ul class="plain-list">
+              <li>תיאור עמום גורם ל-Skill לא לפעול.</li>
+              <li>תיאור רחב מדי גורם ל-Skill לפעול בזמן לא מתאים.</li>
+              <li>ה-Skill נותן התחלה טובה, לא תשובה מושלמת.</li>
+              <li>עדיין צריך לקרוא, לערוך ולבדוק.</li>
+              <li>שימוש בכלים מתקדמים עדיין צורך מהחשבון.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3>תיקון</h3>
+            <ul class="plain-list">
+              <li>כותבים תיאור מדויק יותר.</li>
+              <li>מוסיפים "אל תשתמש בזה ל..."</li>
+              <li>מוסיפים שלבי בדיקה בסוף התהליך.</li>
+              <li>מריצים דוגמה אמיתית ולא דוגמה קלה מדי.</li>
+              <li>מעדכנים את ה-Skill אחרי שימוש ראשון.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="practice" class="content-block">
+        <h2>משימת 30 דקות</h2>
+        <div class="task-list">
+          <label><input type="checkbox" data-task="skill-pick"> בחר משימה שחוזרת אצלך: מילים, סיכום, כתיבה, או חזרה למבחן.</label>
+          <label><input type="checkbox" data-task="skill-boundaries"> כתוב מתי ה-Skill לא אמור לפעול.</label>
+          <label><input type="checkbox" data-task="skill-create"> בקש מ-Claude לבנות Skill בעזרת skill-creator.</label>
+          <label><input type="checkbox" data-task="skill-test"> בדוק אותו על דוגמה אחת אמיתית.</label>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>סיכום המסלול</h2>
+        <div class="summary-strip">
+          <span>Claude = עוזר לשיחה</span>
+          <span>Code = עוזר שבונה קבצים</span>
+          <span>Skills = מתכונים שמורים</span>
+        </div>
+      </section>
+
+      <section class="finish-panel">
+        <label><input type="checkbox" data-progress="lesson-skills"> סיימתי את שיעור 3</label>
+        <a class="primary-link" href="index.html">חזרה לדף הראשי</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>מקור מרכזי:</span>
+    <a href="https://ruben.substack.com/p/claude-skills">Claude Skills</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

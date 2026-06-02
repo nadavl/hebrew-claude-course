@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>שיעור 1 - Claude מהתחלה</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="lesson-claude">
+  <a class="skip-link" href="#main">דלג לתוכן</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="קלוד בעברית לילדים">
+      <span class="brand-mark">AI</span>
+      <span>קלוד בעברית</span>
+    </a>
+    <nav class="top-nav" aria-label="ניווט ראשי">
+      <a href="lesson-claude.html" aria-current="page">קלוד</a>
+      <a href="lesson-code.html">קוד</a>
+      <a href="lesson-skills.html">סקילס</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>מצב כהה</button>
+  </header>
+
+  <main id="main" class="lesson-shell">
+    <aside class="lesson-sidebar" aria-label="ניווט שיעור">
+      <a href="index.html">חזרה לדף הראשי</a>
+      <a href="#idea">הרעיון</a>
+      <a href="#how-it-works">איך זה עובד</a>
+      <a href="#places">איפה משתמשים</a>
+      <a href="#strengths">חוזקות וחולשות</a>
+      <a href="#prompting">איך מבקשים</a>
+      <a href="#week">שבוע ראשון</a>
+      <a href="#practice">תרגול</a>
+    </aside>
+
+    <article class="lesson-content">
+      <header class="lesson-hero">
+        <div>
+          <p class="eyebrow">שיעור 1 מתוך 3</p>
+          <h1>Claude מהתחלה</h1>
+          <p>
+            המטרה: להבין מה Claude עושה, איך לדבר איתו, ולמה תמיד צריך לבדוק תשובות חשובות.
+          </p>
+        </div>
+        <img src="assets/claude-map.svg" alt="איור של בקשה, מידע ותשובה">
+      </header>
+
+      <section id="idea" class="content-block">
+        <h2>הרעיון</h2>
+        <p>
+          Claude הוא כלי שמדברים איתו בכתיבה. כותבים בקשה, והוא מחזיר תשובה:
+          הסבר, סיכום, טיוטה, רעיונות, בדיקה של קובץ, או עזרה בתכנון.
+        </p>
+        <div class="callout">
+          <strong>הדימוי הכי קל:</strong>
+          <span>Claude הוא עוזר חכם מאוד, אבל לא מקור אמת. הוא צריך הוראות, דוגמאות ובדיקה.</span>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="content-block">
+        <h2>3 דברים שחשוב לזכור</h2>
+        <div class="three-grid">
+          <article>
+            <h3>1. הוא משלים טקסט</h3>
+            <p>הוא בוחר את המילים הבאות לפי דפוסים שלמד מהמון טקסטים. זה נראה כמו חשיבה, אבל זו לא חשיבה כמו של אדם.</p>
+          </article>
+          <article>
+            <h3>2. הוא נשמע בטוח</h3>
+            <p>הוא מאומן להיות מועיל ונעים, ולכן לפעמים הוא מסכים איתך גם כשאתה טועה. לא מתבלבלים בין ביטחון לבין אמת.</p>
+          </article>
+          <article>
+            <h3>3. יש לו זיכרון מוגבל</h3>
+            <p>הוא קורא טקסט בחתיכות שנקראות tokens. כששיחה ארוכה מדי, הזיכרון של השיחה מתמלא.</p>
+          </article>
+        </div>
+        <div class="deep-note">
+          <h3>מה זה אומר בפועל?</h3>
+          <p>
+            אם Claude מתחיל לחזור על עצמו, לשכוח פרטים או לענות מוזר, זה לא אומר שהוא "נהיה טיפש".
+            לרוב השיחה פשוט נהייתה עמוסה. פותחים שיחה חדשה ומדביקים תקציר של הדברים החשובים.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>Claude מול ChatGPT</h2>
+        <div class="comparison-table" role="table" aria-label="השוואת קלוד וצ'אט ג'יפיטי">
+          <div role="row">
+            <div role="columnheader">נושא</div>
+            <div role="columnheader">Claude חזק יותר</div>
+            <div role="columnheader">ChatGPT או Gemini עדיפים</div>
+          </div>
+          <div role="row">
+            <div role="cell">כתיבה</div>
+            <div role="cell">טיוטות, עריכה, סגנון אישי, טקסט שנשמע פחות מלאכותי.</div>
+            <div role="cell">גם טוב, אבל לעיתים נשמע יותר רשמי מדי.</div>
+          </div>
+          <div role="row">
+            <div role="cell">מסמכים ארוכים</div>
+            <div role="cell">קריאה וסיכום של קבצים ארוכים מאוד.</div>
+            <div role="cell">אפשרי, אבל לא תמיד אותה תחושה של רצף.</div>
+          </div>
+          <div role="row">
+            <div role="cell">קול ותמונות</div>
+            <div role="cell">יכול לנתח תמונות, אבל לא ליצור תמונות.</div>
+            <div role="cell">ChatGPT חזק בקול. ChatGPT ו-Gemini טובים יותר ליצירת תמונות.</div>
+          </div>
+          <div role="row">
+            <div role="cell">עברית וחיפוש</div>
+            <div role="cell">יכול לעזור בעברית, במיוחד אם מבקשים במפורש עברית פשוטה.</div>
+            <div role="cell">לחיפוש מהיר ולעברית טבעית, כדאי להשוות גם ל-ChatGPT או Gemini.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="places" class="content-block">
+        <h2>איפה משתמשים ב-Claude</h2>
+        <div class="comparison-table" role="table" aria-label="מקומות שימוש בקלוד">
+          <div role="row">
+            <div role="columnheader">מקום</div>
+            <div role="columnheader">למה זה טוב</div>
+            <div role="columnheader">למי זה מתאים</div>
+          </div>
+          <div role="row">
+            <div role="cell">Browser</div>
+            <div role="cell">שאלות, סיכומים, כתיבה קצרה.</div>
+            <div role="cell">התחלה פשוטה.</div>
+          </div>
+          <div role="row">
+            <div role="cell">Desktop app</div>
+            <div role="cell">עבודה עם קבצים מהמחשב.</div>
+            <div role="cell">עם הורה ובזהירות.</div>
+          </div>
+          <div role="row">
+            <div role="cell">Cowork</div>
+            <div role="cell">משימות ארוכות יותר בתוך תיקייה.</div>
+            <div role="cell">אחרי שמבינים Chat.</div>
+          </div>
+          <div role="row">
+            <div role="cell">Code</div>
+            <div role="cell">בניית אתר או שינוי קבצי קוד.</div>
+            <div role="cell">שיעור 2.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>תוכניות ותשלום</h2>
+        <div class="three-grid">
+          <article>
+            <h3>Free</h3>
+            <p>מתאים לניסיון ראשוני בדפדפן. יש מגבלת הודעות ואין את כל הכלים המתקדמים.</p>
+          </article>
+          <article>
+            <h3>Pro</h3>
+            <p>מיועד למי שמשתמש כמה פעמים בשבוע ורוצה יותר שימוש, מודלים חזקים יותר וכלים כמו Cowork ו-Code.</p>
+          </article>
+          <article>
+            <h3>Max</h3>
+            <p>מיועד למבוגרים שמשתמשים הרבה מאוד. לילד אין סיבה להתחיל מכאן.</p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>כלל בית:</strong>
+          <span>כל תשלום, התקנה או חיבור לקבצים עושים עם הורה. כדי ללמוד את הרעיון, גם חשבון חינמי מספיק להתחלה.</span>
+        </div>
+      </section>
+
+      <section id="strengths" class="content-block">
+        <h2>במה Claude טוב ובמה פחות</h2>
+        <div class="split-grid">
+          <article class="mini-card">
+            <h3>טוב בו</h3>
+            <ul class="plain-list">
+              <li>כתיבה מחדש ושיפור ניסוחים.</li>
+              <li>סיכום מסמכים ארוכים עם נקודות לבדיקה.</li>
+              <li>סידור רעיון מבולגן לרשימה או תוכנית.</li>
+              <li>קריאת קבצים ועבודה עם תיקייה במחשב.</li>
+              <li>פירוק בעיה מורכבת לשלבים.</li>
+            </ul>
+          </article>
+          <article class="mini-card">
+            <h3>פחות טוב בו</h3>
+            <ul class="plain-list">
+              <li>מידע עדכני אם לא הופעל חיפוש.</li>
+              <li>חישוב מדויק בלי כלי חישוב או קוד.</li>
+              <li>בקשות עמומות כמו "תכתוב משהו טוב".</li>
+              <li>להיות מקור אמת יחיד.</li>
+              <li>יצירת תמונות מאפס.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="prompting" class="content-block">
+        <h2>איך מבקשים טוב</h2>
+        <ol class="clean-list">
+          <li>להיות ספציפיים: מה רוצים, למי זה מיועד, כמה ארוך, באיזה סגנון.</li>
+          <li>לתת דוגמה: "כתוב בסגנון הזה" עובד יותר טוב מהסבר ארוך.</li>
+          <li>להגיד מה כן רוצים: עדיף "כתוב כמו הודעה לחבר" מאשר "אל תהיה רשמי".</li>
+          <li>להתחיל קצר: מבקשים גרסה ראשונה, ואז מתקנים.</li>
+          <li>לפתוח שיחה חדשה כשזה נהיה מבולגן.</li>
+        </ol>
+      </section>
+
+      <section class="content-block">
+        <h2>מבנה פרומפט טוב</h2>
+        <div class="recipe-grid">
+          <article>
+            <span>1</span>
+            <h3>תפקיד</h3>
+            <p>אמור ל-Claude מי הוא כרגע: מורה, עורך, חבר שמסביר, בודק טעויות.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>מטרה</h3>
+            <p>כתוב מה צריך לצאת בסוף: סיכום, טבלה, שאלון, מכתב, אתר.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>קהל</h3>
+            <p>מי יקרא את זה: ילד בן 12, מורה, חבר, הורה, קבוצה בכיתה.</p>
+          </article>
+          <article>
+            <span>4</span>
+            <h3>דוגמה</h3>
+            <p>צרף דוגמה של סגנון או תוצאה שאתה אוהב.</p>
+          </article>
+          <article>
+            <span>5</span>
+            <h3>גבולות</h3>
+            <p>אורך, שפה, רמה, דברים שחייבים להופיע, דברים שאסור להמציא.</p>
+          </article>
+          <article>
+            <span>6</span>
+            <h3>בדיקה</h3>
+            <p>בקש ממנו לציין מה צריך לבדוק ולאילו חלקים הוא פחות בטוח.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>פרומפט ראשון להעתקה</h2>
+        <div class="prompt-box">
+          <pre id="prompt-claude-1"><code>אני בן 12 ודובר עברית. תסביר לי מה זה Claude בעברית פשוטה.
+תן דוגמה אחת מבית הספר ודוגמה אחת מתחביבים.
+בסוף שאל אותי שאלה קצרה כדי לבדוק שהבנתי.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-claude-1">העתק</button>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>פרומפטים עמוקים יותר</h2>
+        <div class="prompt-box">
+          <pre id="prompt-claude-2"><code>תעזור לי ללמוד את הנושא: [נושא].
+תסביר בעברית פשוטה בשלושה שלבים.
+אחרי כל שלב תן דוגמה אחת.
+בסוף תן לי 5 שאלות בדיקה ותסמן אילו תשובות שלי נכונות.</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-claude-2">העתק</button>
+        </div>
+        <div class="prompt-box">
+          <pre id="prompt-claude-3"><code>קרא את הטקסט הבא וסכם אותו בעברית.
+אל תמציא פרטים.
+חלק את התשובה ל:
+1. רעיון מרכזי
+2. 5 נקודות חשובות
+3. מילים קשות עם הסבר
+4. דברים שכדאי לבדוק במקור</code></pre>
+          <button type="button" class="copy-button" data-copy-target="prompt-claude-3">העתק</button>
+        </div>
+      </section>
+
+      <section id="week" class="content-block">
+        <h2>שבוע ראשון עם Claude</h2>
+        <p>במקום לקרוא עוד ועוד, בוחרים שלוש משימות ועושים אותן באמת.</p>
+        <div class="week-grid">
+          <article>
+            <h3>יום 1</h3>
+            <p>תן ל-Claude פסקה שכתבת באנגלית ובקש שיפור בעברית: מה השתנה ולמה.</p>
+          </article>
+          <article>
+            <h3>יום 2</h3>
+            <p>תן לו טקסט לימודי ובקש סיכום עם שאלות בדיקה.</p>
+          </article>
+          <article>
+            <h3>יום 3</h3>
+            <p>בקש ממנו להסביר נושא שאתה לא מבין, ואז בקש הסבר הפוך: למה אנשים מתבלבלים בו.</p>
+          </article>
+          <article>
+            <h3>יום 4</h3>
+            <p>תן לו רשימת משימות מבולגנת ובקש סדר עדיפויות.</p>
+          </article>
+          <article>
+            <h3>יום 5</h3>
+            <p>בקש ממנו להשוות שתי תשובות: שלו ושל כלי אחר. מי יותר ברור ולמה?</p>
+          </article>
+          <article>
+            <h3>יום 6</h3>
+            <p>שמור קובץ קטן בשם prompts-that-worked עם בקשות שעבדו לך.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>מילים שאפשר להכיר, אבל לא חייבים עכשיו</h2>
+        <div class="term-grid compact">
+          <article class="term-card">
+            <h3>Projects</h3>
+            <p>מקום בתוך Claude ששומר הקשר וקבצים לנושא מסוים.</p>
+          </article>
+          <article class="term-card">
+            <h3>Artifacts</h3>
+            <p>חלון צד שבו Claude מציג מסמך, קוד או מיני-אפליקציה שהוא יצר.</p>
+          </article>
+          <article class="term-card">
+            <h3>Connectors</h3>
+            <p>חיבורים לכלים כמו Gmail או Google Drive. עושים רק עם הורה.</p>
+          </article>
+          <article class="term-card">
+            <h3>Model Context Protocol</h3>
+            <p>דרך טכנית לחבר כלים ל-Claude. אין צורך ללמוד את זה בהתחלה.</p>
+          </article>
+          <article class="term-card">
+            <h3>Plugins</h3>
+            <p>חבילות של Skills וחיבורים, כמו חנות קטנה של יכולות.</p>
+          </article>
+          <article class="term-card">
+            <h3>Web search</h3>
+            <p>חיפוש באינטרנט. משתמשים בו כשצריך מידע עדכני, ואז עדיין בודקים מקורות.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="practice" class="content-block">
+        <h2>משימת 20 דקות</h2>
+        <div class="task-list">
+          <label><input type="checkbox" data-task="claude-ask"> שאל את Claude להסביר נושא שאתה לומד עכשיו.</label>
+          <label><input type="checkbox" data-task="claude-example"> בקש ממנו לתת דוגמה מהחיים שלך.</label>
+          <label><input type="checkbox" data-task="claude-check"> בקש ממנו לכתוב "מה יכול להיות לא מדויק בתשובה שלי?".</label>
+          <label><input type="checkbox" data-task="claude-explain-back"> הסבר בקול לעצמך או להורה מה למדת.</label>
+        </div>
+      </section>
+
+      <section class="content-block">
+        <h2>בדיקה קצרה</h2>
+        <details class="qa-card">
+          <summary>למה אסור לסמוך על Claude בלי לבדוק?</summary>
+          <p>כי הוא יכול להישמע בטוח גם כשהוא טועה. בודקים עובדות, שמות, תאריכים וחישובים.</p>
+        </details>
+        <details class="qa-card">
+          <summary>מה עושים אם השיחה מתחילה להיות מוזרה?</summary>
+          <p>פותחים שיחה חדשה ומדביקים תקציר קצר של מה שחשוב.</p>
+        </details>
+      </section>
+
+      <section class="finish-panel">
+        <label><input type="checkbox" data-progress="lesson-claude"> סיימתי את שיעור 1</label>
+        <a class="primary-link" href="lesson-code.html">לשיעור הבא</a>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>מקור מרכזי:</span>
+    <a href="https://ruben.substack.com/p/claude-for-dummies">Claude For Dummies</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
